@@ -114,10 +114,10 @@ This lab should take approximately **60** minutes to complete.
 
    >**Note**: If you get **NET::ERR_CERT_DATE_INVALID** error, select **Advanced** on the Edge browser page, at the bottom of page select **Continue to sea-adm1-contoso.com (unsafe)**.
    
-1. If prompted, in the **Windows Security** dialog box, enter with the credentials provided by the instructor, and then select **OK**.
+1. If prompted, in the **Windows Security** dialog box, enter **CONTOSO\Administrator** and the domain password provided by the instructor, and then select **OK**.
 
-1. Review all tabs on the **Configure your Windows Admin Center Settings and environment** pop-up window, including the **Extensions** tab and select **Complete** to close the window.
-1. Review the **New in this release** pop-up window and select **Close** in its upper-right corner.
+1. If the **Configure your Windows Admin Center Settings and environment** pop-up window appears, review all tabs, including **Extensions**, and then select **Complete**.
+1. If a **What's new** or **New in this release** pop-up window appears, review it, and then select **Close** (**X**) in its upper-right corner.
 
 1. On the **All connections** pane, select **+ Add**.
 1. Select **Add manually**.
@@ -126,7 +126,7 @@ This lab should take approximately **60** minutes to complete.
 1. Select **Add**.
 1. On the **All connections** page, select **sea-svr1.contoso.com**, and then select **Connect**.
 
-   > **Note**: If prompted for credentials, enter **CONTOSO\Administrator** and the password provided by the instructor.
+   > **Note**: If prompted for credentials, enter **CONTOSO\Administrator** and the domain password provided by the instructor. If the connection fails because it is using a local account, return to **All connections**, select the server, and use **Manage as** to specify these domain credentials before reconnecting.
 
    > **Note**: To perform single sign-on, you would need to set up Kerberos constrained delegation.
 
@@ -261,7 +261,7 @@ After this exercise, you should have used Hyper-V Manager and Windows Admin Cent
 
 #### Task 3: Use Windows Admin Center to manage containers
 
-1. On **SEA-ADM1**, in the Windows Admin Center, go to the settings icon in the top left corner, and then select **Extensions**.
+1. On **SEA-ADM1**, in Windows Admin Center, select the **Settings** icon (the cog wheel) in the upper-right corner, and then select **Extensions**.
 
 1. In the **Extensions** pane, verify the **Containers** extension is installed and updated under **Installed Extension**. If the extension is not installed, add it from the **Available Extensions** pane.
 

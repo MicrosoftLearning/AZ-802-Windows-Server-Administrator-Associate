@@ -69,8 +69,9 @@ This lab should take approximately **60** minutes to complete.
 
    >**Note**: If you get **NET::ERR_CERT_DATE_INVALID** error, select **Advanced** on the Edge browser page, at the bottom of page select **Continue to sea-adm1-contoso.com (unsafe)**.
 
-1. If prompted, in the **Windows Security** dialog box, enter the credentials provided by the instructor, and then select **OK**.
-1. Review all tabs on the **Configure your Windows Admin Center Settings and environment** pop-up window, including the **Extensions** tab and select **Complete** to close the window.
+1. If prompted, in the **Windows Security** dialog box, enter **CONTOSO\Administrator** and the domain password provided by the instructor, and then select **OK**.
+1. If the **Configure your Windows Admin Center Settings and environment** pop-up window appears, review all tabs, including **Extensions**, and then select **Complete**.
+1. If a **What's new** or **New in this release** pop-up window appears, review it, and then select **Close** (**X**) in its upper-right corner.
 1. On **SEA-ADM1**, in the upper-right corner of the Microsoft Edge window displaying Windows Admin Center, select the **Settings** icon (the cog wheel).
 1. In the left pane, select **Extensions**. Review the available extensions.
 1. Select the **DHCP** and **DNS** extensions, and then select **Install** if not installed already. The extension will install and Windows Admin Center will refresh.
@@ -82,7 +83,7 @@ This lab should take approximately **60** minutes to complete.
 1. Select **Add**.
 1. On the **All connections** page, select **sea-svr1.contoso.com**, and then select **Connect**.
 
-   > **Note**: If prompted for credentials, enter **CONTOSO\Administrator** and the password provided by the instructor.
+   > **Note**: If prompted for credentials, enter **CONTOSO\Administrator** and the domain password provided by the instructor. If the connection fails because it is using a local account, return to **All connections**, select the server, and use **Manage as** to specify these domain credentials before reconnecting.
 
    > **Note**: To perform single sign-on, you would need to set up a Kerberos constrained delegation.
 
@@ -161,6 +162,9 @@ This lab should take approximately **60** minutes to complete.
 1. Select **Scope [172.16.0.0] Contoso**, in the Actions pane, select **More Actions**, and then select **Configure Failover**.
 1. In the **Configure Failover** window, select **Next**.
 1. On the **Specify the partner server to use for failover** screen, in the **Partner Server** box, enter **172.16.10.12**, select the **Reuse existing failover relationships configured with this server (if any exist)** checkbox, and then select **Next**.
+
+   > **Note**: If you know the failover partner's IP address, enter it directly instead of using **Add Server** to select an authorized DHCP server. Here, **172.16.10.12** identifies **SEA-SVR1**. Either method selects the partner for the existing failover relationship.
+
 1. On the **Select from failover relationships which are already configured on this server** screen, select **Next**, and then select **Finish**.
 1. In the **Configure Failover** dialog box, select **Close**.
 1. Under **sea-svr1 **, select **IPv4**, and then verify that both scopes are listed. If necessary, press the **F5** key to refresh.
@@ -172,9 +176,9 @@ This lab should take approximately **60** minutes to complete.
 1. In the **Ethernet Properties** dialog box, select **Internet Protocol Version 4 (TCP/IPv4)**, and then select **Properties**.
 1. In the **Internet Protocol Version 4 (TCP/IPv4) Properties** dialog box, select **Obtain an IP address automatically**, select **Obtain DNS server address automatically**, and then select **OK**.
 1. Select **Close**, and then, in the **Ethernet Status** window, select **Details**.
-1. In the **Network Connection Details** dialog box, verify that DHCP is enabled, an IP address was obtained, and that the **sea-svr1 ** DHCP server issued the lease.
+1. In the **Network Connection Details** dialog box, verify that DHCP is enabled, an IP address was obtained, and **IPv4 DHCP Server** is **172.16.10.12** (**SEA-SVR1**).
 1. Select **Close** to return to the **Ethernet Status** window.
-1. On **SEA-ADM1**, in the **DHCP** window, expand the **172.16.10.12** node, expand the **IPv4** node, expand the **Scope [172.16.0.0] Contoso** node, and then select **Address Leases**.
+1. On **SEA-ADM1**, in the **DHCP** window, expand the **sea-svr1** node, expand the **IPv4** node, expand the **Scope [172.16.0.0] Contoso** node, and then select **Address Leases**.
 1. Verify that there is an entry representing the **SEA-ADM1.contoso.com** lease.
 1. On **SEA-ADM1**, in the **DHCP** window, expand the **sea-dc1** node, expand the **IPv4** node, expand the **Scope [172.16.0.0] Contoso** node, and then select **Address Leases**.
 1. Verify that here as well there is an entry representing the **SEA-ADM1.contoso.com** lease.
@@ -220,7 +224,7 @@ This lab should take approximately **60** minutes to complete.
 1. In the **Create a new DNS zone** dialog box, specify the following settings, and then select **Create**:
 
    - Zone type: **Primary**
-   - Zone name: **TreyResearch.net**
+   - Zone name: `TreyResearch.net`
    - Zone file: **Create a new file**
    - Zone file name: **TreyResearch.net.dns**
    - Dynamic update: **Do not allow dynamic update**
@@ -229,9 +233,9 @@ This lab should take approximately **60** minutes to complete.
 1. In the **Create a new DNS record** pane, specify the following settings, and then select **Create**:
 
    - DNS record type: **Host (A)**
-   - Record name: **TestApp**
-   - IP address: **172.30.99.234**
-   - Time to live: **600**
+   - Record name: `TestApp`
+   - IP address: `172.30.99.234`
+   - Time to live: `600`
 
 1. On **SEA-ADM1**, select **Start**, and then select **Windows PowerShell**.
 1. In the **Windows PowerShell** console, enter the following command, and then press Enter to validate that the new DNS record provides the name resolution:
@@ -244,21 +248,21 @@ This lab should take approximately **60** minutes to complete.
 
 1. On **SEA-ADM1**, switch to Server Manager.
 1. In Server Manager, select **Tools**, and then select **DNS**.
-1. In **DNS Manager**, select **DNS**, display its context-sensitive menu, and then, in the menu, select **Connect to DNS Server**.
-1. In the **Connect to DNS Server** dialog box, select **The following computer**, enter **SEA-SVR1.contoso.com**, and then select **OK**.
+   > **Note**: If the **Connect to DNS Server** dialog box doesn't open automatically, in **DNS Manager**, right-click **DNS**, and then select **Connect to DNS Server**.
+1. In the **Connect to DNS Server** dialog box, select **The following computer**, enter `SEA-SVR1.contoso.com`, and then select **OK**.
 1. In **DNS Manager**, select **SEA-SVR1.contoso.com**, display its context-sensitive menu, and then select **Properties**.
 1. In the **SEA-SVR1.contoso.com Properties** dialog box, select the **Forwarders** tab, and then select **Edit**.
-1. In the **Edit Forwarders** dialog box, in the **IP addresses for forwarding servers** box, enter **131.107.0.100**, and then select **OK**.
+1. In the **Edit Forwarders** dialog box, in the **IP addresses for forwarding servers** box, enter `131.107.0.100`, and then select **OK**.
 1. In the **SEA-SVR1.contoso.com Properties** dialog box, select **OK**.
 
 #### Task 4: Configure conditional forwarding
 
 1. On **SEA-ADM1**, in **DNS Manager**, expand **SEA-SVR1.contoso.com**, and then select **Conditional Forwarders**.
 1. Select **Conditional Forwarders**, display its context-sensitive menu, and then, in the menu, select **New Conditional Forwarder**.
-1. In the **New Conditional Forwarder** dialog box, in the **DNS Domain** box, enter **Contoso.com**.
+1. In the **New Conditional Forwarder** dialog box, in the **DNS Domain** box, enter `Contoso.com`.
 1. In the **IP addresses of the master servers** box, enter **172.16.10.10**, and then select **Enter**.
 
-   > **Note**: Disregard the message **An unknown error occurred** in the validation column within the **New Conditional Forwarder** dialog box.
+   > **Note**: The validation column might display **An unknown error occurred** or **The server with this IP address is not authoritative for the required zone**. If either message appears, select **OK** and continue with the verification command below. Confirm that it resolves `sea-dc1.contoso.com` to `172.16.10.10` before you continue to the next task.
 
 1. Select **OK**.
 1. On **SEA-ADM1**, switch to the **Windows PowerShell** console.
@@ -300,7 +304,7 @@ This lab should take approximately **60** minutes to complete.
 
    > **Note**: Note that the Ethernet adapter has an IP address that is part of the **HeadOfficeSubnet** configured in the policy.
 
-1. In the **Windows PowerShell** console, enter the following command, and then press Enter to test the resolution of the `testapp.treyresearch.net` DNS record:
+1. In the **Windows PowerShell** console, enter the following command, and then press Enter to test the resolution of the **testapp.treyresearch.net** DNS record:
 
    ```powershell
    Resolve-DnsName -Server sea-svr1.contoso.com -Name testapp.treyresearch.net
@@ -313,7 +317,7 @@ This lab should take approximately **60** minutes to complete.
 1. In the **Ethernet Properties** dialog box, select **Internet Protocol Version 4 (TCP/IPv4)**, and then select **Properties**.
 1. In the **Internet Protocol Version 4 (TCP/IPv4) Properties** dialog box, change the currently assigned IP address (**172.16.10.11**) to an IP address **172.16.11.11** that is not within the IP address range of the **HeadOfficeSubnet**, use a subnet mask of **255.255.0.0** and a DNS server IP of **172.16.10.12** and then select **OK**.
 1. On **SEA-ADM1**, switch to the **Windows PowerShell** console.
-1. In the **Windows PowerShell** console, enter the following command, and then press Enter to test the resolution of the `testapp.treyresearch.net` DNS record:
+1. In the **Windows PowerShell** console, enter the following command, and then press Enter to test the resolution of the **testapp.treyresearch.net** DNS record:
 
    ```powershell
    Resolve-DnsName -Server sea-svr1.contoso.com -Name testapp.treyresearch.net
