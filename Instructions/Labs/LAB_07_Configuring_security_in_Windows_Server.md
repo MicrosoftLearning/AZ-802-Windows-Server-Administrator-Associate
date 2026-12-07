@@ -253,7 +253,7 @@ Windows Local Administrator Password Solution (Windows LAPS) manages SEA-SVR1's 
 1. To install LAPS silently with the default settings, at the Windows PowerShell command prompt, enter the following command and press Enter:
 
    ```powershell
-   Start-Process msiexec.exe -Wait -ArgumentList '/i \\SEA-SVR2.contoso.com\c$\Labfiles\Lab07\LAPS.x64.msi /quiet'
+   Start-Process msiexec.exe -Wait -ArgumentList '/i \\SEA-SVR2.contoso.com\c$\Allfiles\AZ802-Lab07\LAPS.x64.msi /quiet'
    ```
 
 1. To trigger the processing of Group Policy that will apply **LAPS** settings locally, at the Windows PowerShell command prompt, enter the following command and press Enter:
