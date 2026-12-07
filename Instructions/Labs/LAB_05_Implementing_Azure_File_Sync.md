@@ -158,7 +158,7 @@ This lab should take approximately **60** minutes to complete.
 1. On **SEA-ADM1**, switch to the File Explorer window, browse to the **\\\\SEA-SVR1\\Data** share, and verify that the folder doesn't currently contain **File1.txt**.
 1. Switch to the Microsoft Edge window displaying the Azure portal, on the **FileSync1 \| Registered servers** page, select **Sync Groups**, select **Sync1**, and then, on the **Sync1** page, select **Add server endpoint**.
 1. On the **Add server endpoint** tab, select **SEA-SVR1.Contoso.com** in the **Registered servers** list.
-1. In the **Path** text box, enter `S:\\Data`, and then select **Create**.
+1. In the **Path** text box, enter `S:\Data`, and then select **Create**.
 1. Switch to the File Explorer window and verify that the **\\\\SEA-SVR1\\Data** folder now contains **File1.txt**.
 
    >**Note:** You uploaded **File1.txt** to the Azure file share, from where it was synced to **SEA-SVR1** by File Sync.
@@ -189,7 +189,7 @@ This lab should take approximately **60** minutes to complete.
 1. On **SEA-ADM1**, select **DFS Management** on the taskbar.
 1. In **DFS Management**, in the navigation pane, right-click or access the context menu for **Branch1**, select **Delete**, select the **Yes, delete the replication group, stop replicating all associated replicated folders, and delete all members of the replication group** option, and then select **OK**.
 1. Switch to the Microsoft Edge window displaying the Azure portal, browse back to the **FileSync1** **Storage Sync Service** page, in the list of sync groups, select **Sync1**, and then, on the **Sync1** page, select **Add server endpoint**.
-1. In the Add server endpoint pane, select **SEA-SVR2.Contoso.com** in the **Registered servers** list, enter `S:\\Data` in the **Path** text box, and then select **Create**.
+1. In the Add server endpoint pane, select **SEA-SVR2.Contoso.com** in the **Registered servers** list, enter `S:\Data` in the **Path** text box, and then select **Create**.
 
 ## Exercise 4: Verifying replication and enabling cloud tiering
 
