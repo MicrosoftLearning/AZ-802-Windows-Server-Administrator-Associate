@@ -69,15 +69,18 @@ This lab should take approximately **45** minutes to complete.
 
    >**Note**: If you get **NET::ERR_CERT_DATE_INVALID** error, select **Advanced** on the Edge browser page, at the bottom of page select **Continue to sea-adm1-contoso.com (unsafe)**.
 
-1. When prompted, in the **Windows Security** dialog box, enter the credentials provided by the instructor.
-1. Review all tabs on the **Configure your Windows Admin Center Settings and environment** pop-up window, including the **Extensions** tab and select **Complete** to close the window.
-1. Review the **New in this release** pop-up window and select **Close** in its upper-right corner.
-1. Review the **All connections** page and note that it includes the **sea-adm1.contoso.com** entry. 
+1. If prompted, in the **Windows Security** dialog box, enter **CONTOSO\Administrator** and the domain password provided by the instructor.
+1. If the **Configure your Windows Admin Center Settings and environment** pop-up window appears, review all tabs, including **Extensions**, and then select **Complete**.
+1. If a **What's new** or **New in this release** pop-up window appears, review it, and then select **Close** (**X**) in its upper-right corner.
+1. Review the **All connections** page and locate the gateway entry for **SEA-ADM1**, which might appear as **sea-adm1 [Gateway]**.
 1. On the **All connections** page, select **+ Add**. 
 1. Select **Add manually**.
 1. In the Add or create resources pane, on the **Servers** tile, select **Add**.
 1. In the **Server name** text box, enter `sea-dc1.contoso.com`.
-1. When prompted, sign in by using the credentials provided by the instructor.
+1. Select **Add**.
+1. On the **All connections** page, select the entry for **SEA-DC1**, and then select **Connect**.
+
+   > **Note**: If prompted for credentials, enter **CONTOSO\Administrator** and the domain password provided by the instructor. If the connection fails because it is using a local account, return to **All connections**, select the server, and use **Manage as** to specify these domain credentials before reconnecting.
 
    > **Note**: To perform single sign-on, you would need to set up Kerberos constrained delegation.
 

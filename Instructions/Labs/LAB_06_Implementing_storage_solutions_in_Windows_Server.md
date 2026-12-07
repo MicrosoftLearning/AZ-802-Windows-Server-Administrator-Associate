@@ -120,14 +120,18 @@ This lab should take approximately **90** minutes to complete.
 
    >**Note**: If you get **NET::ERR_CERT_DATE_INVALID** error, select **Advanced** on the Edge browser page, at the bottom of page select **Continue to sea-adm1-contoso.com (unsafe)**.
 
-1. If prompted, in the **Windows Security** dialog box, enter the credentials provided by the instructor, and then select **OK**.
-1. Review all tabs on the **Configure your Windows Admin Center Settings and environment** pop-up window, including the **Extensions** tab and select **Complete** to close the window.
+1. If prompted, in the **Windows Security** dialog box, enter **CONTOSO\Administrator** and the domain password provided by the instructor, and then select **OK**.
+1. If the **Configure your Windows Admin Center Settings and environment** pop-up window appears, review all tabs, including **Extensions**, and then select **Complete**.
+1. If a **What's new** or **New in this release** pop-up window appears, review it, and then select **Close** (**X**) in its upper-right corner.
 1. On the **All connections** pane, select **+ Add**, and then select **Add manually**.
-1. On the **Add a server connection** pane, select **Servers**, and then select **Add**.
-1. In the **Server name** text box, enter **sea-svr3.contoso.com**. 
-1. If needed, ensure that the **Use another account for this connection** option is selected, enter the credentials provided by the instructor, and then select **Add with credentials**.
+1. In the **Add or create resources** pane, on the **Servers** tile, select **Add**.
+1. In the **Server name** text box, enter `sea-svr3.contoso.com`.
+1. Select **Add**.
+1. On the **All connections** page, select the entry for **SEA-SVR3**, and then select **Connect**.
 
-1. On the **sea-svr3.contoso.com** page, in the **Tools** menu, select **PowerShell**, and then, when prompted, sign in with the credentials provided by the instructor.
+   > **Note**: If prompted for credentials, enter **CONTOSO\Administrator** and the domain password provided by the instructor. If the connection fails because it is using a local account, return to **All connections**, select the server, and use **Manage as** to specify these domain credentials before reconnecting.
+
+1. On the **sea-svr3.contoso.com** page, in the **Tools** menu, select **PowerShell**, and then, if prompted, sign in with **CONTOSO\Administrator** and the domain password provided by the instructor.
 1. In the **Windows PowerShell** console, enter the following command and then press Enter to trigger deduplication:
 
    ```powershell
@@ -482,7 +486,7 @@ This lab should take approximately **90** minutes to complete.
 1. Browse to the All connections pane and select **+ Add**.
 1. In the **Add or create resources** pane, in the **Server clusters** pane, select **Add**.
 1. In the **Cluster name** text box, enter **S2DCluster.Contoso.com**.
-1. Ensure that **Use another account for this connection** option is selected, enter the credentials provided by the instructor, and then select **Connect with account**.
+1. Ensure that **Use another account for this connection** option is selected, enter **CONTOSO\Administrator** and the domain password provided by the instructor, and then select **Connect with account**.
    
 1. Clear **Also add servers in the cluster** and select **Add**.
 1. Back on the **All connections** page, select **s2dcluster.contoso.com**.
